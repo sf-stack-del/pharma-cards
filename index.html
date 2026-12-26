@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фарма-карточки</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Фарма-карточки</h1>
+    <p class="subtitle">Учебный каталог лекарственных средств</p>
+  </header>
+
+  <main class="container">
+    <!-- Переключатель основных режимов -->
+    <div class="mode-switch">
+      <button id="modeCatalog" class="mode-btn active">Каталог</button>
+      <button id="modeStudy" class="mode-btn">Повторение</button>
+      <button id="modeQuiz" class="mode-btn">Тест</button>
+      <button id="modeRx" class="mode-btn">Рецепты</button>
+    </div>
+
+    <!-- Строка прогресса и сброс -->
+    <div class="progress-row">
+      <span id="progressSummary">Выучено: 0 из 20</span>
+      <button id="resetProgressBtn" class="btn-reset hidden">Сбросить прогресс</button>
+    </div>
+
+    <!-- Панель поиска и фильтра (только для каталога) -->
+    <div class="controls" id="catalogControls">
+      <input type="text" id="search" placeholder="Поиск по названию...">
+      <select id="groupFilter">
+        <option value="">Все группы</option>
+      </select>
+    </div>
+
+    <!-- Сетка карточек -->
+    <div id="cards" class="cards"></div>
+
+    <p id="emptyMessage" class="empty hidden">Ничего не найдено</p>
+
+    <!-- Режим повторения -->
+    <section id="study" class="study hidden">
+      <div class="study-top">
+        <span id="studyProgress"></span>
+        <span id="studyRemaining"></span>
+      </div>
+      <div id="studyCard" class="study-card"></div>
+      <div id="studyActions" class="study-actions"></div>
+    </section>
+
+    <!-- Режим теста -->
+    <section id="quiz" class="quiz hidden">
+      <div id="quizContent"></div>
+    </section>
+
+    <!-- Тренажёр рецептов -->
+    <section id="rxTrainer" class="quiz hidden">
+      <div class="rx-subswitch">
+        <button id="rxChoiceBtn" class="sub-btn active">Выбор варианта</button>
+        <button id="rxTypingBtn" class="sub-btn">Ввод рецепта</button>
+      </div>
+      <div id="rxContent"></div>
+    </section>
+  </main>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
